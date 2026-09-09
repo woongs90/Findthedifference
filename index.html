@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>틀린 그림 찾기 · 역사 탐험</title>
+  <title>다른 그림 찾기 · 역사 탐험</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&display=swap" rel="stylesheet">
@@ -375,7 +375,7 @@
   <div class="app">
     <div class="topbar">
       <button id="backBtn" class="icon-btn" hidden>← 뒤로</button>
-      <h1 id="appTitle">🔍 틀린 그림 찾기</h1>
+      <h1 id="appTitle">🔍 다른 그림 찾기</h1>
       <span class="crumb" id="crumb"></span>
       <span class="spacer"></span>
       <button id="adminBtn" class="icon-btn admin-link">🔧 관리자</button>
@@ -386,7 +386,7 @@
       <div class="home-hero">
         <div class="hero-head">
           <div class="kicker">두 그림에서 다른 곳을 찾아라</div>
-          <h2 class="hero-title">틀린 그림 찾기</h2>
+          <h2 class="hero-title">다른 그림 찾기</h2>
           <div class="hero-by">by 웅</div>
           <p class="hero-sub">카테고리를 선택해 최단 기록에 도전하세요</p>
         </div>
@@ -714,7 +714,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       const sub = document.createElement("div"); sub.className = "sub"; sub.textContent = g.subtitle || "";
       const meta = document.createElement("div"); meta.className = "meta";
       const pill = document.createElement("span"); pill.className = "pill"; pill.textContent = g.category || "";
-      const diff = document.createElement("span"); diff.className = "pill diff"; diff.textContent = "틀린 곳 " + g.positions.length + "개";
+      const diff = document.createElement("span"); diff.className = "pill diff"; diff.textContent = "다른 곳 " + g.positions.length + "개";
       meta.append(pill, diff); body.append(h3, sub, meta); el.append(img, body);
       el.onclick = () => startGame(g);
       grid.appendChild(el);
