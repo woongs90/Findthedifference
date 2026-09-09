@@ -157,7 +157,9 @@
       border: none; padding: 16px 20px; margin: 0; background: transparent;
     }
     .app.home-mode #appTitle, .app.home-mode #crumb { display: none; }
+    #adminBtn { display: none; }               /* 메인화면에서만 노출 */
     .app.home-mode #adminBtn {
+      display: inline-block;
       background: rgba(255,255,255,0.16); color: #fff; backdrop-filter: blur(6px);
     }
     .app.home-mode #adminBtn:hover { background: rgba(255,255,255,0.28); }
@@ -376,6 +378,7 @@
       <h1 id="appTitle">🔍 틀린 그림 찾기</h1>
       <span class="crumb" id="crumb"></span>
       <span class="spacer"></span>
+      <button id="adminBtn" class="icon-btn admin-link">🔧 관리자</button>
     </div>
 
     <!-- 홈: 카테고리 (웅장한 분할 화면) -->
@@ -942,6 +945,17 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     else goHome();
   });
   document.getElementById("appTitle").addEventListener("click", goHome);
+
+  // 관리자 모드: 비밀번호 확인 후 관리자 페이지로 이동
+  document.getElementById("adminBtn").addEventListener("click", () => {
+    const pw = prompt("관리자 비밀번호를 입력하세요");
+    if (pw === null) return;              // 취소
+    if (pw === "woong1025") {
+      location.href = "admin.html";      // 관리자 페이지 경로 (필요시 수정)
+    } else {
+      alert("비밀번호가 올바르지 않습니다.");
+    }
+  });
 
   // 결과 모달 버튼
   document.getElementById("modalRetry").addEventListener("click", () => { closeModal(); startGame(currentGame); });
