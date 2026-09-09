@@ -637,9 +637,11 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     return true;
   }
   let deepLinkDone = false;
+  // QR 딥링크(#game=...)는 goHome()이 해시를 지우기 전에 미리 저장해 둔다
+  const _initialHash = location.hash || "";
   function tryDeepLink() {
     if (deepLinkDone) return;
-    const m = (location.hash || "").match(/game=([^&]+)/);
+    const m = _initialHash.match(/game=([^&]+)/);
     if (!m) return;
     const id = decodeURIComponent(m[1]);
     if (openGameById(id)) deepLinkDone = true;
